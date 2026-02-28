@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>たんいミッション</title>
+  <!-- Tailwind CSS (デザイン用) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons (アイコン用) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#e8decc] p-2 md:p-6 font-sans text-slate-800 flex flex-col items-center pb-20">
+  <div class="w-full max-w-4xl space-y-6">
+    
+    <!-- ヘッダー -->
+    <header class="bg-white border-4 border-slate-800 rounded-full py-3 px-6 md:px-8 flex items-center justify-between shadow-[4px_4px_0_rgba(30,41,59,1)]">
+      <div class="flex items-center gap-4">
+        <div class="bg-[#c2a78d] text-white rounded-full w-14 h-14 md:w-16 md:h-16 flex flex-col items-center justify-center font-bold leading-tight border-2 border-white shadow-inner">
+          <span class="text-sm md:text-base">3年</span>
+          <span class="text-sm md:text-base">算数</span>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-3xl font-black tracking-widest">たんいミッション</h1>
+          <p class="text-sm md:text-base font-bold text-slate-500">小数を使って重さを表そう</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 使いかたエリア -->
+    <section class="bg-[#fffcf5] border-4 border-dashed border-amber-500 rounded-2xl p-4 shadow-sm">
+      <h2 class="font-black text-amber-800 mb-3 text-center text-lg md:text-xl border-b-2 border-amber-200 pb-2">【使いかた】</h2>
+      <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 font-bold text-amber-900 text-base md:text-lg">
+        <div class="flex items-center gap-2">
+          <span class="bg-amber-200 text-amber-900 rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0">①</span>
+          <span class="leading-tight text-center">もとの単位の<br/>ボタンをおす</span>
+        </div>
+        <div class="hidden md:block text-amber-400 font-black">▶︎</div>
+        <div class="flex items-center gap-2">
+          <span class="bg-amber-200 text-amber-900 rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0">②</span>
+          <span class="leading-tight text-center">数字をいれる</span>
+        </div>
+        <div class="hidden md:block text-amber-400 font-black">▶︎</div>
+        <div class="flex items-center gap-2">
+          <span class="bg-amber-200 text-amber-900 rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0">③</span>
+          <span class="leading-tight text-center">変える単位の<br/>ボタンをおす</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 単位早わかり表エリア -->
+    <section class="bg-white border-4 border-slate-800 rounded-3xl p-4 md:p-8 shadow-[6px_6px_0_rgba(30,41,59,1)]">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+        <h2 class="text-2xl font-black flex items-center gap-2 bg-yellow-200 px-4 py-2 rounded-full border-2 border-slate-800">
+          <i data-lucide="lightbulb" class="text-yellow-600"></i>
+          たんい早わかり表
+        </h2>
+        
+        <div class="flex items-center gap-4 bg-slate-100 p-2 rounded-xl border-2 border-slate-300">
+          <span class="font-bold text-slate-600 ml-2">よみかた：</span>
+          <div class="flex gap-2">
+            <button data-unit="t" class="unit-btn w-12 h-10 rounded-lg font-bold text-lg transition-all bg-white text-slate-600 border-2 border-slate-300 hover:bg-slate-50">t</button>
+            <button data-unit="kg" class="unit-btn w-12 h-10 rounded-lg font-bold text-lg transition-all bg-red-500 text-white shadow-inner scale-105">kg</button>
+            <button data-unit="g" class="unit-btn w-12 h-10 rounded-lg font-bold text-lg transition-all bg-white text-slate-600 border-2 border-slate-300 hover:bg-slate-50">g</button>
+          </div>
+          <button id="clear-btn" class="ml-2 p-2 text-slate-500 hover:bg-slate-200 rounded-lg transition-colors" title="表をクリア">
+            <i data-lucide="eraser"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 表本体 -->
+      <div class="overflow-x-auto w-full pb-4">
+        <div class="min-w-[600px] border-4 border-slate-800 rounded-xl overflow-hidden bg-white">
+          <!-- ヘッダー行 -->
+          <div class="grid grid-cols-8 text-center text-2xl font-black bg-slate-50">
+            <div class="border-b-4 border-r-2 border-slate-300 py-3 bg-blue-50"></div>
+            <div class="border-b-4 border-r-4 border-slate-800 py-3 bg-blue-50 text-blue-800">t</div>
+            <div class="border-b-4 border-r-2 border-slate-300 py-3 bg-rose-50"></div>
+            <div class="border-b-4 border-r-2 border-slate-300 py-3 bg-rose-50"></div>
+            <div class="border-b-4 border-r-4 border-slate-800 py-3 bg-rose-100 text-rose-800">kg</div>
+            <div class="border-b-4 border-r-2 border-slate-300 py-3 bg-emerald-50"></div>
+            <div class="border-b-4 border-r-2 border-slate-300 py-3 bg-emerald-50"></div>
+            <div class="border-b-4 border-slate-800 py-3 bg-emerald-100 text-emerald-800">g</div>
+          </div>
+          
+          <!-- 入力行 (JavaScriptで生成) -->
+          <div id="grid-inputs" class="grid grid-cols-8 text-center">
+            <!-- JSによってセルが挿入されます -->
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </div>
+
+  <script>
+    // --- 状態 (State) ---
+    let cells = Array(8).fill('');
+    let readMode = 'kg';
+
+    // --- DOM要素 ---
+    const gridInputs = document.getElementById('grid-inputs');
+    const unitBtns = document.querySelectorAll('.unit-btn');
+    const clearBtn = document.getElementById('clear-btn');
+
+    // --- 初期化 ---
+    function init() {
+      // アイコンの描画
+      lucide.createIcons();
+
+      // セルのHTML生成
+      let inputsHtml = '';
+      for (let idx = 0; idx < 8; idx++) {
+        const borderClass = (idx === 1 || idx === 4) ? 'border-r-4 border-slate-800' : (idx === 7 ? '' : 'border-r-2 border-slate-300');
+        inputsHtml += `
+          <div class="cell-container relative bg-white flex items-center justify-center ${borderClass}">
+            <div class="placeholder-zero absolute inset-0 flex items-center justify-center text-4xl md:text-5xl font-mono font-bold text-slate-300 pointer-events-none z-10 hidden">
+              0
+            </div>
+            <input
+              type="text"
+              inputmode="numeric"
+              data-index="${idx}"
+              class="cell-input w-full h-20 text-center text-4xl md:text-5xl font-mono font-bold outline-none bg-transparent relative z-20 text-slate-800"
+            />
+            <div class="decimal-point absolute -bottom-4 -right-[14px] md:-right-[20px] text-red-600 text-7xl md:text-8xl font-black z-30 pointer-events-none hidden" 
+                 style="-webkit-text-stroke: 4px white; text-shadow: 0 0 6px rgba(0,0,0,0.3);">
+              .
+            </div>
+          </div>
+        `;
+      }
+      gridInputs.innerHTML = inputsHtml;
+
+      // イベントリスナーの登録
+      unitBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          changeUnitAndFormat(e.target.dataset.unit);
+          render();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        cells = Array(8).fill('');
+        render();
+      });
+
+      const cellInputs = document.querySelectorAll('.cell-input');
+      cellInputs.forEach((input, idx) => {
+        input.addEventListener('input', (e) => {
+          handleCellChange(idx, e.target.value);
+          render();
+        });
+        input.addEventListener('keydown', (e) => {
+          handleKeyDown(idx, e);
+        });
+      });
+
+      // 最初の描画
+      render();
+    }
+
+    // --- ロジック ---
+    function handleCellChange(index, value) {
+      // 全角数字を半角に変換し、最後の1文字だけ取得
+      const char = value.replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).slice(-1);
+      
+      if (char === '' || /^[0-9]$/.test(char)) {
+        cells[index] = char;
+        // 数字が入力されたら次のセルへフォーカスを移動
+        if (char !== '' && index < 7) {
+          const nextInput = document.querySelector(`.cell-input[data-index="${index + 1}"]`);
+          if(nextInput) nextInput.focus();
+        }
+      }
+    }
+
+    function changeUnitAndFormat(newUnit) {
+      let newCells = [...cells];
+      const targetIndex = newUnit === 't' ? 1 : newUnit === 'kg' ? 4 : 7;
+      
+      // 現在の入力範囲を特定
+      let leftMost = -1;
+      let rightMost = -1;
+      newCells.forEach((c, i) => {
+        if (c !== '') {
+          if (leftMost === -1) leftMost = i;
+          rightMost = i;
+        }
+      });
+
+      if (leftMost !== -1) {
+        // 1. 中抜けの0を実体化する
+        for (let i = leftMost + 1; i < rightMost; i++) {
+          if (newCells[i] === '') newCells[i] = '0';
+        }
+
+        // 2. 小数点側のゼロを実体化する
+        if (targetIndex < leftMost) {
+          for (let i = targetIndex; i < leftMost; i++) {
+            if (newCells[i] === '') newCells[i] = '0';
+          }
+        }
+
+        // 3. 整数側のゼロを実体化する
+        if (targetIndex > rightMost) {
+          for (let i = rightMost + 1; i <= targetIndex; i++) {
+            if (newCells[i] === '') newCells[i] = '0';
+          }
+        }
+      } else {
+         // 何も入力されていない場合は、1の位に0を入れる
+         newCells[targetIndex] = '0';
+      }
+
+      // --- 不要な0の削除 ---
+      for (let i = 7; i > targetIndex; i--) {
+        if (newCells[i] === '0') {
+          newCells[i] = '';
+        } else if (newCells[i] !== '') {
+          break;
+        }
+      }
+
+      for (let i = 0; i < targetIndex; i++) {
+        if (newCells[i] === '0') {
+          newCells[i] = '';
+        } else if (newCells[i] !== '') {
+          break; 
+        }
+      }
+      
+      cells = newCells;
+      readMode = newUnit;
+    }
+
+    function handleKeyDown(index, e) {
+      if (e.key === 'Backspace' && cells[index] === '' && index > 0) {
+        document.querySelector(`.cell-input[data-index="${index - 1}"]`).focus();
+      } else if (e.key === 'ArrowLeft' && index > 0) {
+        document.querySelector(`.cell-input[data-index="${index - 1}"]`).focus();
+      } else if (e.key === 'ArrowRight' && index < 7) {
+        document.querySelector(`.cell-input[data-index="${index + 1}"]`).focus();
+      }
+    }
+
+    function renderDecimalPoint(idx) {
+      if (readMode === 't' && idx === 1) {
+        return cells.slice(2).some(c => c !== '');
+      }
+      if (readMode === 'kg' && idx === 4) {
+        return cells.slice(5).some(c => c !== '');
+      }
+      return false;
+    }
+
+    function shouldShowZeroPlaceholder(idx) {
+      if (cells[idx] !== '') return false;
+
+      const hasInput = cells.some(c => c !== '');
+      if (!hasInput) {
+        if (readMode === 't' && idx === 1) return true;
+        if (readMode === 'kg' && idx === 4) return true;
+        if (readMode === 'g' && idx === 7) return true;
+        return false;
+      }
+
+      let leftMost = -1;
+      let rightMost = -1;
+      cells.forEach((c, i) => {
+        if (c !== '') {
+          if (leftMost === -1) leftMost = i;
+          rightMost = i;
+        }
+      });
+
+      const targetIndex = readMode === 't' ? 1 : readMode === 'kg' ? 4 : 7;
+
+      if (idx > leftMost && idx < rightMost) return true;
+      if (targetIndex < leftMost && idx >= targetIndex && idx < leftMost) return true;
+      if (targetIndex > rightMost && idx > rightMost && idx <= targetIndex) return true;
+
+      return false;
+    }
+
+    // --- 描画 (Render) ---
+    function render() {
+      // ボタンのスタイル更新
+      unitBtns.forEach(btn => {
+        if (btn.dataset.unit === readMode) {
+          btn.className = "unit-btn w-12 h-10 rounded-lg font-bold text-lg transition-all bg-red-500 text-white shadow-inner scale-105";
+        } else {
+          btn.className = "unit-btn w-12 h-10 rounded-lg font-bold text-lg transition-all bg-white text-slate-600 border-2 border-slate-300 hover:bg-slate-50";
+        }
+      });
+
+      // セルの更新
+      const cellContainers = document.querySelectorAll('.cell-container');
+      cellContainers.forEach((container, idx) => {
+        const input = container.querySelector('.cell-input');
+        const placeholder = container.querySelector('.placeholder-zero');
+        const decimalPoint = container.querySelector('.decimal-point');
+
+        // 入力値の反映
+        if (input.value !== cells[idx]) {
+          input.value = cells[idx];
+        }
+
+        // プレースホルダーの表示/非表示
+        if (shouldShowZeroPlaceholder(idx)) {
+          placeholder.classList.remove('hidden');
+        } else {
+          placeholder.classList.add('hidden');
+        }
+
+        // 小数点の表示/非表示
+        if (renderDecimalPoint(idx)) {
+          decimalPoint.classList.remove('hidden');
+        } else {
+          decimalPoint.classList.add('hidden');
+        }
+      });
+    }
+
+    // 起動
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
